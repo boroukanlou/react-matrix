@@ -72,10 +72,11 @@ export default function MatrixForm({ dimensions, onSubmit }: Props) {
           </tbody>
         </table>
       </div>
-
-      <button onClick={submit} style={{ marginTop: 16 }}>
-        ثبت ماتریس
-      </button>
+      <div className="form-actions">
+        <button onClick={submit} style={{ marginTop: 16 }}>
+          ثبت ماتریس
+        </button>
+      </div>
 
       {errors.flat().some(Boolean) && (
         <div className="footer-error">

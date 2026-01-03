@@ -51,7 +51,9 @@ export default function DimensionForm({ onSubmit }: Props) {
         {errors.n && <div className="error-text">{errors.n}</div>}
       </div>
 
-      <button onClick={handleSubmit}>ادامه</button>
+      <div className="form-actions">
+        <button onClick={handleSubmit}>ادامه</button>
+      </div>
     </div>
   );
 }

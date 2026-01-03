@@ -17,5 +17,9 @@ export function validateDimension(value: string): string | null {
     return "عدد باید فرد باشد";
   }
 
+  if (num > 15) {
+    return "برای حفظ خوانایی در این نسخه آزمایشی، حداکثر مقدار مجاز 15 است";
+  }
+
   return null;
 }

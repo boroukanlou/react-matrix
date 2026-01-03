@@ -8,9 +8,6 @@ import ResultTable from "./components/ResultTable";
 import { sortMatrixByRows } from "./utils/sortMatrix";
 import type { Dimensions, Matrix } from "./types/matrix";
 
-/**
- * Step definitions (erasable & type-safe)
- */
 const Step = {
   DIMENSIONS: 0,
   MATRIX: 1,
@@ -23,44 +20,48 @@ function App() {
   const [dimensions, setDimensions] = useState<Dimensions | null>(null);
   const [matrix, setMatrix] = useState<Matrix | null>(null);
 
-  /**
-   * Derive current step from state
-   */
   const currentStep: Step = !dimensions
     ? Step.DIMENSIONS
     : !matrix
     ? Step.MATRIX
     : Step.RESULT;
 
-  /**
-   * Sort matrix only when matrix changes
-   */
   const sortedMatrix = useMemo(() => {
     if (!matrix) return null;
     return sortMatrixByRows(matrix);
   }, [matrix]);
 
+  const cardClass = `card ${
+    currentStep === Step.DIMENSIONS
+      ? "step-dimensions"
+      : currentStep === Step.MATRIX
+      ? "step-matrix"
+      : "step-result"
+  }`;
+
   return (
     <div className="app">
-      <div className="card">
+      <div className={cardClass}>
         <h1>مرتب‌سازی ماتریس</h1>
 
-        {/* Stepper */}
         <Stepper currentStep={currentStep} />
 
-        {/* Step 1: Dimensions */}
         {currentStep === Step.DIMENSIONS && (
-          <DimensionForm onSubmit={setDimensions} />
+          <div className="step step-dimensions">
+            <DimensionForm onSubmit={setDimensions} />
+          </div>
         )}
 
-        {/* Step 2: Matrix */}
         {currentStep === Step.MATRIX && dimensions && (
-          <MatrixForm dimensions={dimensions} onSubmit={setMatrix} />
+          <div className="step step-matrix">
+            <MatrixForm dimensions={dimensions} onSubmit={setMatrix} />
+          </div>
         )}
 
-        {/* Step 3: Result */}
         {currentStep === Step.RESULT && sortedMatrix && (
-          <ResultTable matrix={sortedMatrix} />
+          <div className="step step-result">
+            <ResultTable matrix={sortedMatrix} />
+          </div>
         )}
       </div>
     </div>
